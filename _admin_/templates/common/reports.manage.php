@@ -1,0 +1,34 @@
+<div class="card mb-4">
+  <div class="card-body table-responsive p-0">
+	<table class="table table-striped align-middle" role="table">
+	  <thead>
+		<tr>
+		  <th scope="col">{$LANG.T0000102}</th>
+		  <th scope="col">{$LANG.T0000104}</th>
+		   <th scope="col">{$LANG.T0000115}</th>
+		  <th scope="col"></th>
+		</tr>
+	  </thead>
+	  <tbody>
+	  {if empty($rows)}
+		<tr>
+		 <td colspan=4 align="center">{$LANG.T0000109}</td>
+		</tr>
+		{else}
+			  {assign var='i' value=1}
+			  {section name=results loop=$rows}
+			  {assign var='R' value=U::D($rows[results])}
+		<tr>
+		  <td> {$R.name}</td> 
+             <td> {$R.timestamp}</td>		  
+		  <td>{U::M($R.status,'s')}</td>
+		  <td>
+			<a href="?a=download&a={$R.name}"> <i class="bi bi-download"></i></a>					
+		  </td>
+		</tr>
+		{assign var='i' value=$i++} {/section}
+			{/if}
+	  </tbody>
+	</table>
+  </div>
+</div>
