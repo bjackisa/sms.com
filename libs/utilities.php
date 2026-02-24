@@ -171,5 +171,11 @@ class U {
 				$array [$k] = ucwords(str_replace('_',' ',$v));
 			}return $array;
 		}
+	#------------------------
+	#--------Query function for database operations
+	#----------------------
+	public static function Q($query, $dbc="DB"){
+		return self::E($query, false, $dbc);
+	}
   }
 ?>

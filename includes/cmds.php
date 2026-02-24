@@ -15,12 +15,12 @@ $_file_         .=  (!empty($_REQUEST['jc'])?".{$_REQUEST['jc']}":"").".php";
 
 #-------------------------------------------
 #  check interface admin
-if($_REQUEST['path']=="/_admin_/"&&(!isset($_SESSION['role']) || $_SESSION['role'] != "admin")){
+if($_REQUEST['path']=="/_admin_/"&&(!isset($_SESSION['uid']) || !isset($_SESSION['role']) || $_SESSION['role'] != "admin")){
 	die ('please login before accessing the admin dashboard....');
 }
 #-------------------------------------------
 #  check interface user 
-if($_REQUEST['path']=="/_user_/"&&(!isset($_SESSION['role']) || $_SESSION['role'] != "user")){
+if($_REQUEST['path']=="/_user_/"&&(!isset($_SESSION['uid']) || !isset($_SESSION['role']) || $_SESSION['role'] != "user")){
 	die ('please login before accessing the user dashboard ....');
 }
 
